@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Promise Day | Always & Forever</title>
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400&display=swap');
+
+        :root {
+            --blush: #fde2e4;
+            --cream: #f8f7f2;
+            --lavender: #e2e2f6;
+            --rose: #8e5d5d;
+            --text: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Heart Animation */
+        .heart-effect {
+            position: fixed;
+            bottom: -10%;
+            color: var(--rose);
+            user-select: none;
+            pointer-events: none;
+            z-index: 100;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            padding: 2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            background: rgba(248, 247, 242, 0.9);
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--rose);
+            margin: 0 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: #000; }
+
+        /* Section Handling */
+        section {
+            display: none;
+            padding: 60px 20px;
+            min-height: 85vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        section.active {
+            display: flex;
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--rose);
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        /* Grid System */
+        .container { max-width: 1000px; margin: 0 auto; width: 100%; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid rgba(253, 226, 228, 0.6);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.05); }
+        .card h3 { font-family: 'Playfair Display', serif; color: var(--rose); margin-bottom: 10px; font-size: 1.3rem; }
+        .card p { font-size: 0.9rem; color: var(--text); }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 35px;
+            background-color: var(--rose);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+            transition: 0.4s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover { background-color: #6e4646; transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('about')">You</a>
+        <a onclick="showSection('promises')">Promises</a>
+        <a onclick="showSection('memories')">Memories</a>
+    </nav>
+
+    <section id="home" class="active">
+        <h1>Happy Promise Day</h1>
+        <p class="subtitle">A small promise from my heart to yours.</p>
+        <button class="btn" onclick="showSection('about')">Read My Promises</button>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h1>Why You Are Special</h1>
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <p>It’s the way you bring light into every room and the gentle way you handle my heart. You aren't just a part of my life; you are the reason many of my days are bright. Today, I want to celebrate you and the beautiful bond we share.</p>
+            </div>
+            <button class="btn" onclick="showSection('promises')">Read the Vows</button>
+        </div>
+    </section>
+
+    <section id="promises">
+        <div class="container">
+            <h1>My Promises to You</h1>
+            <div class="grid">
+                <div class="card"><h3>Honesty</h3><p>I promise to always be truthful and build a foundation of trust.</p></div>
+                <div class="card"><h3>Support</h3><p>I promise to be your biggest fan and your strongest shoulder.</p></div>
+                <div class="card"><h3>Time</h3><p>I promise to make time for us, no matter how busy life gets.</p></div>
+                <div class="card"><h3>Growth</h3><p>I promise to grow with you and cherish who you are becoming.</p></div>
+                <div class="card"><h3>Patience</h3><p>I promise to be patient through storms and grace through trials.</p></div>
+                <div class="card"><h3>Listening</h3><p>I promise to hear your words, your silence, and your heart.</p></div>
+                <div class="card"><h3>Laughter</h3><p>I promise to find reasons for us to smile every single day.</p></div>
+                <div class="card"><h3>Respect</h3><p>I promise to honor your dreams, your boundaries, and your soul.</p></div>
+            </div>
+            <button class="btn" onclick="showSection('memories')">Our Memories</button>
+        </div>
+    </section>
+
+    <section id="memories">
+        <div class="container">
+            <h1>Every moment matters</h1>
+            <div class="grid">
+                <div class="card" style="background: var(--blush); border: none;">
+                    <h3>The First Hello</h3>
+                    <p>That beautiful moment our journey together first began.</p>
+                </div>
+                <div class="card" style="background: var(--lavender); border: none;">
+                    <h3>Pure Laughter</h3>
+                    <p>For all those times we simply couldn't stop smiling.</p>
+                </div>
+                <div class="card" style="background: var(--blush); border: none;">
+                    <h3>Quiet Comfort</h3>
+                    <p>The peace of just being near you without saying a word.</p>
+                </div>
+                <div class="card" style="background: var(--lavender); border: none;">
+                    <h3>Future Plans</h3>
+                    <p>Every dream we've whispered about the road ahead.</p>
+                </div>
+            </div>
+            <button class="btn" onclick="showSection('forever')">One Last Thing</button>
+        </div>
+    </section>
+
+    <section id="forever">
+        <h1>I choose you,</h1>
+        <p class="subtitle">Today and always.</p>
+        <p style="max-width: 500px; color: #777;">Thank you for being my person. Happy Promise Day.</p>
+        <button class="btn" onclick="showSection('home')">Back to Home</button>
+    </section>
+
+    <script>
+        // Navigation Logic
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Floating Hearts Effect
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-effect');
+            heart.innerHTML = '❤'; 
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            heart.style.opacity = Math.random() * 0.3 + 0.1;
+            heart.style.fontSize = Math.random() * 15 + 10 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
